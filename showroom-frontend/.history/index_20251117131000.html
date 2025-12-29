@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Showroom V2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config={theme:{extend:{colors:{primary:'#0F172A',secondary:'#DC2626',lightbg:'#F3F4F6'}}}}</script>
+</head>
+<body class="bg-lightbg font-sans">
+
+    <div id="login-modal" class="fixed inset-0 bg-gray-900 bg-opacity-90 flex items-center justify-center z-50">
+        <div class="bg-white p-8 rounded-lg shadow-2xl w-96">
+            <h2 class="text-3xl font-bold mb-2 text-center text-primary">LOGIN</h2>
+            <p class="text-gray-500 text-center mb-6">Sistem Manajemen Showroom</p>
+            
+            <form id="login-form">
+                <div class="mb-4">
+                    <label for="login-email" class="block text-sm font-medium text-gray-700">Email</label>
+                    <input type="email" id="login-email" name="email" class="w-full border p-3 mt-1 rounded bg-gray-50 focus:ring-2 focus:ring-primary outline-none" 
+                           placeholder="andi.w@showroom.com" required>
+                </div>
+                
+                <div class="mb-6">
+                    <label for="login-password" class="block text-sm font-medium text-gray-700">Password</label>
+                    <div class="relative mt-1">
+                        <input type="password" id="login-password" name="password" 
+                               class="w-full border p-3 pr-10 rounded bg-gray-50 focus:ring-2 focus:ring-primary outline-none" 
+                               placeholder="rahasia123" required>
+                        
+                        <button type="button" id="toggle-password" class="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 hover:text-primary cursor-pointer focus:outline-none">
+                            <svg id="eye-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-primary hover:bg-blue-900 text-white font-bold p-3 rounded transition shadow-lg">MASUK</button>
+                <p id="login-error-message" class="text-sm text-red-600 mt-4 text-center hidden"></p>
+            </form>
+        </div>
+    </div>
+
+    <div id="app-container" class="hidden">
+        <nav class="bg-primary text-white sticky top-0 z-40 shadow-lg">
+            <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+                <span class="font-bold text-xl tracking-widest">AUTO<span class="text-secondary">GALLERY</span></span>
+                <div class="hidden md:flex space-x-6 text-sm font-medium">
+                    <a href="#cars" class="hover:text-secondary transition">CARS</a>
+                    <a href="#customers" class="hover:text-secondary transition">CUSTOMERS</a>
+                    <a href="#employees" class="hover:text-secondary transition">EMPLOYEES</a>
+                    <a href="#insurances" class="hover:text-secondary transition">INSURANCE</a>
+                    <a href="#sales" class="hover:text-secondary transition">SALES</a>
+                </div>
+                <button id="logout-btn" class="bg-secondary hover:bg-red-700 px-4 py-2 rounded text-xs font-bold uppercase tracking-wide transition shadow">Logout</button>
+            </div>
+        </nav>
+
+        <main class="container mx-auto p-6 space-y-16">
+            <div class="text-center py-10">
+                <h1 id="welcome-message" class="text-4xl font-bold text-primary">Selamat Datang</h1>
+                <p class="text-gray-500 mt-2">Sistem Manajemen Showroom Terintegrasi</p>
+            </div>
+
+            <section id="cars">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-3xl font-bold text-primary border-l-4 border-secondary pl-4">Stok Unit</h2>
+                    <button id="show-add-car-modal-btn" class="bg-primary text-white px-4 py-2 rounded hover:bg-blue-900 shadow">+ Tambah Mobil</button>
+                </div>
+                <div id="car-list" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
+            </section>
+
+            <section id="customers">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-3xl font-bold text-primary border-l-4 border-secondary pl-4">Database Pelanggan</h2>
+                    <button id="show-add-customer-modal-btn" class="bg-primary text-white px-4 py-2 rounded hover:bg-blue-900 shadow">+ Pelanggan Baru</button>
+                </div>
+                <div id="customer-list" class="bg-white rounded-lg shadow overflow-hidden"></div>
+            </section>
+
+            <section id="employees">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-3xl font-bold text-primary border-l-4 border-secondary pl-4">Tim Sales</h2>
+                    <button id="show-add-employee-modal-btn" class="bg-primary text-white px-4 py-2 rounded hover:bg-blue-900 shadow">+ Karyawan Baru</button>
+                </div>
+                <div id="employee-list" class="bg-white rounded-lg shadow overflow-hidden"></div>
+            </section>
+
+            <section id="insurances">
+                <h2 class="text-3xl font-bold text-primary mb-6 border-l-4 border-secondary pl-4">Mitra Asuransi</h2>
+                <div id="insurance-list" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+            </section>
+
+            <section id="sales">
+                <h2 class="text-3xl font-bold text-primary mb-6 border-l-4 border-secondary pl-4">Riwayat Transaksi</h2>
+                <div id="sale-list" class="bg-white rounded-lg shadow overflow-hidden"></div>
+            </section>
+        </main>
+
+        <footer class="bg-primary text-gray-300 text-center py-8 mt-20">
+            <p>&copy; 2025 Luxury Auto Gallery System.</p>
+        </footer>
+    </div>
+
+    <div id="car-modal" class="fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white p-8 rounded-lg shadow-xl w-full max-w-lg">
+            <h3 id="car-modal-title" class="text-2xl font-bold text-primary mb-6">Tambah Mobil Baru</h3>
+            <form id="car-form">
+                <input type="hidden" id="car-id" name="id">
+                <div class="mb-4"><label class="block text-sm font-bold text-gray-700">Merek</label><select id="car-brand_id" class="w-full border p-2 rounded" required></select></div>
+                <div class="mb-4"><label class="block text-sm font-bold text-gray-700">Model</label><input type="text" id="car-model" class="w-full border p-2 rounded" required></div>
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div><label class="block text-sm font-bold text-gray-700">Tahun</label><input type="number" id="car-year" class="w-full border p-2 rounded" required></div>
+                    <div><label class="block text-sm font-bold text-gray-700">Harga</label><input type="number" id="car-price" class="w-full border p-2 rounded" required></div>
+                </div>
+                <div class="mb-4"><label class="block text-sm font-bold text-gray-700">Warna</label><input type="text" id="car-color" class="w-full border p-2 rounded"></div>
+                <div class="mb-6"><label class="block text-sm font-bold text-gray-700">URL Gambar</label><input type="text" id="car-image_url" class="w-full border p-2 rounded"></div>
+                <div class="flex justify-end space-x-3">
+                    <button type="button" id="cancel-car-btn" class="bg-gray-300 px-4 py-2 rounded font-bold">Batal</button>
+                    <button type="submit" class="bg-primary text-white px-4 py-2 rounded font-bold">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="customer-modal" class="fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white p-8 rounded-lg shadow-xl w-full max-w-lg">
+            <h3 id="customer-modal-title" class="text-2xl font-bold text-primary mb-6">Data Pelanggan</h3>
+            <form id="customer-form">
+                <input type="hidden" id="customer-id" name="id">
+                <div class="mb-4"><label class="block text-sm font-bold text-gray-700">Nama</label><input type="text" id="customer-name" class="w-full border p-2 rounded" required></div>
+                <div class="mb-4"><label class="block text-sm font-bold text-gray-700">Email</label><input type="email" id="customer-email" class="w-full border p-2 rounded" required></div>
+                <div class="mb-4"><label class="block text-sm font-bold text-gray-700">Telepon</label><input type="text" id="customer-phone" class="w-full border p-2 rounded" required></div>
+                <div class="mb-4"><label class="block text-sm font-bold text-gray-700">Alamat</label><textarea id="customer-address" class="w-full border p-2 rounded" required></textarea></div>
+                <div class="mb-6"><label class="block text-sm font-bold text-gray-700">Join Date</label><input type="date" id="customer-join-date" class="w-full border p-2 rounded" required></div>
+                <div class="flex justify-end space-x-3">
+                    <button type="button" id="cancel-customer-btn" class="bg-gray-300 px-4 py-2 rounded font-bold">Batal</button>
+                    <button type="submit" class="bg-primary text-white px-4 py-2 rounded font-bold">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="sale-modal" class="hidden fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50">
+        <div class="bg-white p-8 rounded-lg w-full max-w-md shadow-2xl">
+            <h3 class="text-2xl font-bold mb-6 text-primary">Form Transaksi</h3>
+            <form id="sale-form">
+                <input type="hidden" id="sid-car">
+                <div class="bg-blue-50 p-3 mb-4 rounded border-l-4 border-blue-500">
+                    <p class="text-xs text-gray-500 uppercase font-bold">Unit Terpilih</p>
+                    <p id="sname-car" class="font-bold text-lg"></p>
+                </div>
+                <div class="mb-3"><label class="text-xs font-bold text-gray-500 uppercase">Pelanggan</label><select id="sid-cust" class="w-full border p-2 rounded bg-gray-50" required></select></div>
+                <div class="mb-3"><label class="text-xs font-bold text-gray-500 uppercase">Sales</label><select id="sid-emp" class="w-full border p-2 rounded bg-gray-50" required></select></div>
+                <div class="mb-3"><label class="text-xs font-bold text-gray-500 uppercase">Asuransi</label><select id="sid-ins" class="w-full border p-2 rounded bg-gray-50"></select></div>
+                <div class="grid grid-cols-2 gap-3 mb-6">
+                    <div><label class="text-xs font-bold text-gray-500 uppercase">Metode Bayar</label><select id="spay" class="w-full border p-2 rounded bg-gray-50"><option>Transfer</option><option>Kredit</option><option>Tunai</option></select></div>
+                    <div><label class="text-xs font-bold text-gray-500 uppercase">Total (Rp)</label><input type="number" id="stotal" class="w-full border p-2 rounded bg-gray-100 cursor-not-allowed" readonly></div>
+                </div>
+                <div class="flex space-x-2">
+                    <button type="button" id="cancel-sale-btn" class="flex-1 bg-gray-300 py-2 rounded font-bold hover:bg-gray-400">BATAL</button>
+                    <button type="submit" class="flex-1 bg-secondary text-white py-2 rounded font-bold hover:bg-red-700">PROSES JUAL</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="employee-modal" class="fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white p-8 rounded-lg shadow-xl w-full max-w-lg">
+            <h3 id="employee-modal-title" class="text-2xl font-bold text-primary mb-6">Data Karyawan</h3>
+            <form id="employee-form">
+                <input type="hidden" id="employee-id" name="id">
+                <div class="mb-4"><label class="block text-sm font-bold text-gray-700">Nama Lengkap</label><input type="text" id="employee-name" class="w-full border p-2 rounded" required></div>
+                <div class="mb-4"><label class="block text-sm font-bold text-gray-700">Posisi</label><input type="text" id="employee-position" class="w-full border p-2 rounded" required></div>
+                <div class="mb-4"><label class="block text-sm font-bold text-gray-700">Email</label><input type="email" id="employee-email" class="w-full border p-2 rounded" required></div>
+                <div class="mb-4"><label class="block text-sm font-bold text-gray-700">Telepon</label><input type="text" id="employee-phone" class="w-full border p-2 rounded" required></div>
+                <div class="mb-6"><label class="block text-sm font-bold text-gray-700">Mulai Bekerja</label><input type="date" id="employee-hire-date" class="w-full border p-2 rounded" required></div>
+                <div class="flex justify-end space-x-3">
+                    <button type="button" id="cancel-employee-btn" class="bg-gray-300 px-4 py-2 rounded font-bold">Batal</button>
+                    <button type="submit" class="bg-primary text-white px-4 py-2 rounded font-bold">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Showroom Mobil | Proyek RESTful PHP</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'primary': '#0F172A',
+              'secondary': '#DC2626',
+              'light-bg': '#F3F4F6',
+              'white': '#FFFFFF',
+            },
+            fontFamily: {
+              'sans': ['Inter', 'system-ui', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-light-bg font-sans">
+
+    <nav class="bg-primary text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold tracking-wider">
+                AUTO<span class="text-secondary">GALLERY</span>
+            </a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="hover:text-secondary transition-colors duration-300">Home</a>
+                <a href="#cars" class="hover:text-secondary transition-colors duration-300">Cars</a>
+                <a href="#customers" class="hover:text-secondary transition-colors duration-300">Customers</a>
+                <a href="#sales" class="hover:text-secondary transition-colors duration-300">Sales</a>
+                <a href="#employees" class="hover:text-secondary transition-colors duration-300">Employees</a>
+            </div>
+            <a href="#cars" class="hidden md:block bg-secondary text-white px-5 py-2 rounded-md font-semibold
+                                hover:bg-red-700 transition-all duration-300 transform hover:scale-105">
+                Lihat Koleksi
+            </a>
+            <button class="md:hidden text-2xl">☰</button>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-6 py-12">
+
+        <section id="home" class="text-center py-20 min-h-[60vh] flex flex-col justify-center items-center">
+            <h1 class="text-5xl font-bold text-primary mb-4">
+                Temukan Mobil Impian Anda
+            </h1>
+            <p class="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+                Dibangun dengan RESTful API (Native PHP 5.6), MySQL, dan Frontend modern (HTML, Tailwind CSS, JavaScript).
+            </p>
+            <a href="#cars" class="bg-secondary text-white font-semibold px-8 py-3 rounded-lg shadow-md 
+                                hover:bg-red-700 transition-all duration-300 transform hover:scale-105">
+                Jelajahi Koleksi Mobil
+            </a>
+        </section>
+
+        <hr class="my-16 border-gray-300">
+
+        <section id="cars" class="py-16">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold text-primary border-l-4 border-secondary pl-4">
+                    Stok Mobil Tersedia
+                </h2>
+                <button id="show-add-car-modal-btn" class="bg-primary text-white font-semibold px-6 py-2 rounded-lg shadow-md
+                                    hover:bg-blue-900 transition-all duration-300 transform hover:scale-105">
+                    + Tambah Mobil
+                </button>
+            </div>
+            <div id="cars-container">
+                <div id="loading-spinner-cars" class="text-center py-10">...</div>
+                <div id="error-message-cars" class="hidden text-center py-10 bg-red-100 text-red-700 rounded-lg">
+                    <p class="font-bold">Gagal mengambil data mobil!</p>
+                </div>
+                <div id="car-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    </div>
+            </div>
+        </section>
+
+        <hr class="my-16 border-gray-300">
+
+        <section id="customers" class="py-16">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold text-primary border-l-4 border-secondary pl-4">
+                    Data Pelanggan
+                </h2>
+                <button id="show-add-customer-modal-btn" class="bg-primary text-white font-semibold px-6 py-2 rounded-lg shadow-md
+                                    hover:bg-blue-900 transition-all duration-300 transform hover:scale-105">
+                    + Tambah Pelanggan
+                </button>
+            </div>
+            <div id="customers-container">
+                <div id="loading-spinner-customers" class="text-center py-10">...</div>
+                <div id="error-message-customers" class="hidden text-center py-10 bg-red-100 text-red-700 rounded-lg">
+                    <p class="font-bold">Gagal mengambil data pelanggan!</p>
+                </div>
+                <div id="customer-list" class="bg-white rounded-lg shadow-md overflow-hidden">
+                    </div>
+            </div>
+        </section>
+        
+        <hr class="my-16 border-gray-300">
+
+        <section id="employees" class="py-16">
+            <h2 class="text-3xl font-bold text-primary mb-8 border-l-4 border-secondary pl-4">
+                Data Karyawan
+            </h2>
+            <div id="employees-container">
+                <div id="loading-spinner-employees" class="text-center py-10">...</div>
+                <div id="error-message-employees" class="hidden text-center py-10 bg-red-100 text-red-700 rounded-lg">
+                    <p class="font-bold">Gagal mengambil data karyawan!</p>
+                </div>
+                <div id="employee-list" class="bg-white rounded-lg shadow-md overflow-hidden">
+                    </div>
+            </div>
+        </section>
+
+        <hr class="my-16 border-gray-300">
+        
+        <section id="sales" class="py-16">
+            <h2 class="text-3xl font-bold text-primary mb-8 border-l-4 border-secondary pl-4">
+                Data Penjualan
+            </h2>
+            <div id="sales-container">
+                <div id="loading-spinner-sales" class="text-center py-10">...</div>
+                <div id="error-message-sales" class="hidden text-center py-10 bg-red-100 text-red-700 rounded-lg">
+                    <p class="font-bold">Gagal mengambil data penjualan!</p>
+                </div>
+                <div id="sale-list" class="bg-white rounded-lg shadow-md overflow-hidden">
+                    </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-primary text-gray-300 text-center py-8 mt-20">
+        <p>&copy; 2025 Proyek Showroom Mobil RESTful.</p>
+        <p>Dibuat dengan Native PHP 5.6 & Tailwind CSS.</p>
+    </footer>
+
+    <div id="car-modal" class="fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white p-8 rounded-lg shadow-xl w-full max-w-lg">
+            <h3 id="car-modal-title" class="text-2xl font-bold text-primary mb-6">Tambah Mobil Baru</h3>
+            <form id="car-form">
+                <input type="hidden" id="car-id" name="id">
+                <div class="mb-4">
+                    <label for="car-brand_id" class="block text-sm font-medium text-gray-700">Merek Mobil</label>
+                    <select id="car-brand_id" name="brand_id" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" required>
+                        <option value="">Pilih Merek...</option>
+                    </select>
+                </div>
+                <div class="mb-4">
+                    <label for="car-model" class="block text-sm font-medium text-gray-700">Model</label>
+                    <input type="text" id="car-model" name="model" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" required>
+                </div>
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label for="car-year" class="block text-sm font-medium text-gray-700">Tahun</label>
+                        <input type="number" id="car-year" name="year" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" placeholder="2023" required>
+                    </div>
+                    <div>
+                        <label for="car-price" class="block text-sm font-medium text-gray-700">Harga (Rp)</label>
+                        <input type="number" id="car-price" name="price" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" placeholder="250000000" required>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label for="car-color" class="block text-sm font-medium text-gray-700">Warna</label>
+                    <input type="text" id="car-color" name="color" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" placeholder="Hitam">
+                </div>
+                <div class="mb-6">
+                    <label for="car-image_url" class="block text-sm font-medium text-gray-700">URL Gambar</label>
+                    <input type="text" id="car-image_url" name="image_url" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" placeholder="https://...">
+                </div>
+                <div class="flex justify-end space-x-4">
+                    <button type="button" id="cancel-car-btn" class="bg-gray-500 text-white px-6 py-2 rounded-lg hover:bg-gray-600 transition-colors">Batal</button>
+                    <button type="submit" class="bg-secondary text-white px-6 py-2 rounded-lg hover:bg-red-700 transition-colors">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="customer-modal" class="fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white p-8 rounded-lg shadow-xl w-full max-w-lg">
+            <h3 id="customer-modal-title" class="text-2xl font-bold text-primary mb-6">Tambah Pelanggan Baru</h3>
+            <form id="customer-form">
+                <input type="hidden" id="customer-id" name="id">
+                <div class="mb-4">
+                    <label for="customer-name" class="block text-sm font-medium text-gray-700">Nama Lengkap</label>
+                    <input type="text" id="customer-name" name="name" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" required>
+                </div>
+                <div class="mb-4">
+                    <label for="customer-email" class="block text-sm font-medium text-gray-700">Email</label>
+                    <input type="email" id="customer-email" name="email" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" required>
+                </div>
+                <div class="mb-4">
+                    <label for="customer-phone" class="block text-sm font-medium text-gray-700">Telepon</label>
+                    <input type="text" id="customer-phone" name="phone" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" required>
+                </div>
+                <div class="mb-4">
+                    <label for="customer-address" class="block text-sm font-medium text-gray-700">Alamat</label>
+                    <textarea id="customer-address" name="address" rows="3" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" required></textarea>
+                </div>
+                <div class="mb-6">
+                    <label for="customer-join-date" class="block text-sm font-medium text-gray-700">Tanggal (YYYY-MM-DD)</label>
+                    <input type="date" id="customer-join-date" name="join_date" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" required>
+                </div>
+                <div class="flex justify-end space-x-4">
+                    <button type="button" id="cancel-customer-btn" class="bg-gray-500 text-white px-6 py-2 rounded-lg hover:bg-gray-600 transition-colors">Batal</button>
+                    <button type="submit" class="bg-secondary text-white px-6 py-2 rounded-lg hover:bg-red-700 transition-colors">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="sale-modal" class="fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white p-8 rounded-lg shadow-xl w-full max-w-lg">
+            <h3 class="text-2xl font-bold text-primary mb-6">Form Transaksi Penjualan</h3>
+            <form id="sale-form">
+                <input type="hidden" id="sale-car-id" name="car_id">
+                
+                <div class="mb-4 p-4 bg-gray-100 rounded-md">
+                    <label class="block text-sm font-medium text-gray-700">Mobil yang Dijual</label>
+                    <p id="sale-car-name" class="text-lg font-semibold text-primary"></p>
+                </div>
+                
+                <div class="mb-4">
+                    <label for="sale-customer-id" class="block text-sm font-medium text-gray-700">Pilih Pelanggan</label>
+                    <select id="sale-customer-id" name="customer_id" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" required>
+                        <option value="">Memuat pelanggan...</option>
+                    </select>
+                </div>
+
+                <div class="mb-4">
+                    <label for="sale-employee-id" class="block text-sm font-medium text-gray-700">Pilih Sales (Karyawan)</label>
+                    <select id="sale-employee-id" name="employee_id" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" required>
+                        <option value="">Memuat sales...</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                    <div>
+                        <label for="sale-payment-method" class="block text-sm font-medium text-gray-700">Metode Bayar</label>
+                        <select id="sale-payment-method" name="payment_method" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" required>
+                            <option value="Tunai">Tunai</option>
+                            <option value="Kredit">Kredit</option>
+                            <option value="Transfer">Transfer</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="sale-total-price" class="block text-sm font-medium text-gray-700">Harga Final (Rp)</label>
+                        <input type="number" id="sale-total-price" name="total_price" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" required>
+                    </div>
+                </div>
+
+                <div class="flex justify-end space-x-4">
+                    <button type="button" id="cancel-sale-btn" class="bg-gray-500 text-white px-6 py-2 rounded-lg hover:bg-gray-600 transition-colors">Batal</Batal>
+                    <button type="submit" class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                        Simpan Transaksi
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <script src="./js/app.js"></script>
+</body>
+</html>
